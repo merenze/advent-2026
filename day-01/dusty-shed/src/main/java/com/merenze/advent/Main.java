@@ -32,7 +32,7 @@ public class Main {
     }
 
     public static List<Integer> findLeastFrequent(List<Integer> items, int amount) {
-        return null;
+        return findTopByFrequency(items, amount, Map.Entry.comparingByValue());
     }
 
     public static int multiply(List<Integer> factors) {
