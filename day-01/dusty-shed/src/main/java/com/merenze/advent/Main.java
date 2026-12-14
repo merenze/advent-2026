@@ -11,10 +11,19 @@ import java.util.Scanner;
 public class Main {
     public static void main(String[] args) {
         var items = getItems(System.in);
-        var mostFrequent = findMostFrequent(items, 3);
-        var product = multiply(mostFrequent);
+        var amountToFind = 3;
+
+        var factors = isReverseEnabled(args)
+            ? findLeastFrequent(items, amountToFind)
+            : findMostFrequent(items, amountToFind);
+
+        var product = multiply(factors);
 
         System.out.println(product);
+    }
+
+    private static boolean isReverseEnabled(String[] args) {
+        return args.length > 0 && args[0].equals("--reverse");
     }
 
     public static List<Integer> getItems(InputStream stream) {
