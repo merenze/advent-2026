@@ -28,11 +28,7 @@ public class Main {
     }
 
     public static List<Integer> findMostFrequent(List<Integer> items, int amount) {
-        return getFrequencies(items).entrySet().stream()
-            .sorted(Map.Entry.comparingByValue(Comparator.reverseOrder()))
-            .limit(amount)
-            .map(Map.Entry::getKey)
-            .toList();
+        return findTopByFrequency(items, amount, Map.Entry.comparingByValue(Comparator.reverseOrder()));
     }
 
     public static List<Integer> findLeastFrequent(List<Integer> items, int amount) {
@@ -60,4 +56,11 @@ public class Main {
         return frequencies;
     }
 
+    private static List<Integer> findTopByFrequency(List<Integer> items, int amount, Comparator<Map.Entry<Integer, Integer>> comparator) {
+        return getFrequencies(items).entrySet().stream()
+            .sorted(comparator)
+            .limit(amount)
+            .map(Map.Entry::getKey)
+            .toList();
+    }
 }
