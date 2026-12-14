@@ -57,4 +57,20 @@ public class MainTests {
 
         assertEquals(testCase.expected(), actual);
     }
+
+    record MultiplyCase(List<Integer> factors, int expected) {};
+
+    static Stream<MultiplyCase> multiplyCases() {
+        return Stream.of(
+            new MultiplyCase(List.of(2, 3, 4), 24),
+            new MultiplyCase(List.of(3, 7, 15, 9), 2835)
+        );
+    }
+
+    @ParameterizedTest
+    @MethodSource("multiplyCases")
+    void givenFactorList_whenMultiply_computesExpectedProduct(MultiplyCase testCase) {
+        var actual = Main.multiply(testCase.factors());
+        assertEquals(testCase.expected(), actual);
+    }
 }

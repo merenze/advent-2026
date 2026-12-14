@@ -10,12 +10,8 @@ import java.util.Scanner;
 
 public class Main {
     public static void main(String[] args) {
-        System.out.println("Hello world!");
-
         var items = getItems(System.in);
-
         var mostFrequent = findMostFrequent(items, 3);
-
     }
 
     public static List<Integer> getItems(InputStream stream) {
@@ -34,6 +30,10 @@ public class Main {
             .limit(amount)
             .map(Map.Entry::getKey)
             .toList();
+    }
+
+    public static int multiply(List<Integer> factors) {
+        return 0;
     }
 
     private static HashMap<Integer, Integer> getFrequencies(List<Integer> items) {
