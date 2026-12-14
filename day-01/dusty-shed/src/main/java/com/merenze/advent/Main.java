@@ -35,6 +35,10 @@ public class Main {
             .toList();
     }
 
+    public static List<Integer> findLeastFrequent(List<Integer> items, int amount) {
+        return null;
+    }
+
     public static int multiply(List<Integer> factors) {
         var product = 1;
         for (var x : factors) {
