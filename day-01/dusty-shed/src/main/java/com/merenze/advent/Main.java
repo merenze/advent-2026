@@ -12,6 +12,9 @@ public class Main {
     public static void main(String[] args) {
         var items = getItems(System.in);
         var mostFrequent = findMostFrequent(items, 3);
+        var product = multiply(mostFrequent);
+
+        System.out.println(product);
     }
 
     public static List<Integer> getItems(InputStream stream) {
