@@ -33,7 +33,11 @@ public class Main {
     }
 
     public static int multiply(List<Integer> factors) {
-        return 0;
+        var product = 1;
+        for (var x : factors) {
+            product *= x;
+        }
+        return product;
     }
 
     private static HashMap<Integer, Integer> getFrequencies(List<Integer> items) {
