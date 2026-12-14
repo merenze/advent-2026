@@ -2,6 +2,8 @@ package com.merenze.advent;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
+import java.io.ByteArrayInputStream;
+import java.nio.charset.StandardCharsets;
 import java.util.List;
 import java.util.stream.Stream;
 
@@ -24,5 +26,35 @@ public class MainTests {
         assertEquals(
             testCase.expected().stream().sorted().toList(),
             actual.stream().sorted().toList());
+    }
+
+    record GetItemsCase(String input, List<Integer> expected) {};
+
+    static Stream<GetItemsCase> getItemsCases() {
+        return Stream.of(
+            new GetItemsCase(
+                """
+                10
+                32
+                43
+                1093234
+                43
+                23
+                0
+                0
+                2342
+                """,
+            List.of(10, 32, 43, 1093234, 43, 23, 0, 0, 2342)
+        )
+        );
+    }
+
+    @ParameterizedTest
+    @MethodSource("getItemsCases")
+    void givenItemListInputStream_whenGetItems_thenReturnsItems(GetItemsCase testCase) {
+        var inputStream = new ByteArrayInputStream(testCase.input().getBytes(StandardCharsets.UTF_8));
+        var actual = Main.getItems(inputStream);
+
+        assertEquals(testCase.expected(), actual);
     }
 }

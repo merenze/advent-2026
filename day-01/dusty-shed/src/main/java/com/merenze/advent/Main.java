@@ -1,5 +1,6 @@
 package com.merenze.advent;
 
+import java.io.InputStream;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.HashMap;
@@ -10,11 +11,21 @@ import java.util.Scanner;
 public class Main {
     public static void main(String[] args) {
         System.out.println("Hello world!");
+
+        var items = getItems(System.in);
+
+        var mostFrequent = findMostFrequent(items, 3);
+
+    }
+
+    public static List<Integer> getItems(InputStream stream) {
         var items = new ArrayList<Integer>();
-        var scanner = new Scanner(System.in);
+        var scanner = new Scanner(stream);
         while (scanner.hasNext()) {
             items.add(scanner.nextInt());
         }
+        scanner.close();
+        return items;
     }
 
     public static List<Integer> findMostFrequent(List<Integer> items, int amount) {
