@@ -1,6 +1,6 @@
 package com.merenze.advent;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertArrayEquals;
 
 import java.util.Arrays;
 import java.util.stream.Stream;
@@ -21,7 +21,7 @@ public class MainTests {
     @MethodSource("mostFrequentCases")
     void givenAmountAndArray_whenFindMostFrequent_returnsMostFrequentInAnyOrder(MostFrequentCase testCase) {
         var actual = Main.findMostFrequent(testCase.input(), testCase.amount());
-        assertEquals(
+        assertArrayEquals(
             Arrays.stream(testCase.expected()).sorted().toArray(),
             Arrays.stream(actual).sorted().toArray());
     }
