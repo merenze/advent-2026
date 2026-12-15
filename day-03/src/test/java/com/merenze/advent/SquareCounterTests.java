@@ -22,8 +22,8 @@ public class SquareCounterTests {
         new CountCase(new Forest.Builder(5, 5)
             .setTree(0, 1)
             .setTree(0, 4)
-            .setTree(4, 1)
-            .setTree(4, 4)
+            .setTree(3, 1)
+            .setTree(3, 4)
             .build(), 1),
 
         new CountCase(new Forest.Builder(5, 5)
@@ -68,8 +68,8 @@ public class SquareCounterTests {
             .setTree(0, 4)
             .setTree(2, 2)
             .setTree(2, 4)
-            .setTree(0, 4)
-            .setTree(2, 4)
+            .setTree(4,0)
+            .setTree(4,2)
             .setTree(4, 4)
             .build(), 2),
 
