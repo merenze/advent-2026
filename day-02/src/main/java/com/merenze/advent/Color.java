@@ -9,6 +9,11 @@ public enum Color {
     VIOLET;
 
     public int getDistanceToNext(Color to) {
-        return 0;
+        var length = values().length;
+        if (to == this) {
+            return length;
+        }
+        var distance = (length + to.ordinal() - ordinal()) % length;
+        return distance;
     }
 }
