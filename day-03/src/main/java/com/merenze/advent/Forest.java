@@ -1,25 +1,32 @@
 package com.merenze.advent;
 
 public class Forest {
-    private Forest() {
+    private final boolean[][] map;
 
+    private Forest(int width, int height) {
+        map = new boolean[width][];
+        for (int i = 0; i < width; i++) {
+            map[i] = new boolean[height];
+        }
     }
 
     public int getWidth() {
-        return 0;
+        return map.length;
     }
 
     public int getHeight() {
-        return 0;
+        return map[0].length;
     }
 
     public static class Builder {
-        public Builder(int width, int height) {
+        private final Forest forest;
 
+        public Builder(int width, int height) {
+            forest = new Forest(width, height);
         }
 
         public Forest build() {
-            return null;
+            return forest;
         }
     }
 }
