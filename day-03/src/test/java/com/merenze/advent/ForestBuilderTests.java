@@ -1,11 +1,10 @@
 package com.merenze.advent;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertSame;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
-import java.util.Comparator;
 import java.util.List;
-import java.util.stream.Stream;
 
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
@@ -55,14 +54,15 @@ public class ForestBuilderTests {
 
     @ParameterizedTest
     @FieldSource("setTreeCases")
-    void givenTreeLocations_whenBuild_thenForestHasTreesInExpectedLocations(List<Location> locations) {
+    void givenTreeLocations_whenBuild_thenReturnsSelf_andForestHasTreesInExpectedLocations(List<Location> locations) {
         var width = locations.stream().map(Location::col).max(Integer::compare).orElse(0) + 1;
-        var height = locations.stream().map(Location::col).max(Integer::compare).orElse(0) + 1;
+        var height = locations.stream().map(Location::row).max(Integer::compare).orElse(0) + 1;
 
         var builder = new Forest.Builder(width, height);
 
         for (var location : locations) {
-            builder.setTree(location.row(), location.col());
+            var result = builder.setTree(location.row(), location.col());
+            assertSame(builder, result);
         }
 
         var forest = builder.build();
