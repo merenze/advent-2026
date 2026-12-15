@@ -1,6 +1,7 @@
 package com.merenze.advent;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
+import static com.merenze.advent.TestUtils.*;
+
 import static org.junit.jupiter.api.Assertions.assertSame;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
@@ -36,11 +37,8 @@ public class ForestBuilderTests {
         var builder = new Forest.Builder(width, height);
         var forest = builder.build();
 
-        assertEquals(width, forest.getWidth());
-        assertEquals(height, forest.getHeight());
+        assertForestIsSize(forest, width, height);
     }
-
-    record Location(int row, int col) {}
 
     static List<List<Location>> setTreeCases = List.of(
         List.of(),
@@ -67,11 +65,6 @@ public class ForestBuilderTests {
 
         var forest = builder.build();
 
-        for (var row = 0; row < forest.getHeight(); row++) {
-            for (var col = 0; col < forest.getWidth(); col++) {
-                var expected = locations.contains(new Location(row, col));
-                assertEquals(expected, forest.isTree(row, col));
-            }
-        }
+        TestUtils.assertForestHasTreesInExactlyLocations(forest, locations);
     }
 }
