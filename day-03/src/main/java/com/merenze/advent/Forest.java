@@ -22,6 +22,9 @@ public class Forest {
         private final Forest forest;
 
         public Builder(int width, int height) {
+            if (width <= 0 || height <= 0) {
+                throw new IllegalArgumentException("Width and height must be positive");
+            }
             forest = new Forest(width, height);
         }
 
