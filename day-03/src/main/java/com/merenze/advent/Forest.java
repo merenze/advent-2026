@@ -19,7 +19,7 @@ public class Forest {
     }
 
     public boolean isTree(int row, int col) {
-        return false;
+        return map[col][row];
     }
 
     public static class Builder {
@@ -33,7 +33,8 @@ public class Forest {
         }
 
         public Builder setTree(int row, int col) {
-            return null;
+            forest.map[col][row] = true;
+            return this;
         }
 
         public Forest build() {
