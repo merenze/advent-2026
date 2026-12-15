@@ -18,6 +18,10 @@ public class Forest {
         return map[0].length;
     }
 
+    public boolean isTree(int row, int col) {
+        return false;
+    }
+
     public static class Builder {
         private final Forest forest;
 
@@ -26,6 +30,10 @@ public class Forest {
                 throw new IllegalArgumentException("Width and height must be positive");
             }
             forest = new Forest(width, height);
+        }
+
+        public Builder setTree(int row, int col) {
+            return null;
         }
 
         public Forest build() {

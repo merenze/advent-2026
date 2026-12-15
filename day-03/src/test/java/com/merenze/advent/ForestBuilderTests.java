@@ -3,8 +3,13 @@ package com.merenze.advent;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
+import java.util.Comparator;
+import java.util.List;
+import java.util.stream.Stream;
+
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
+import org.junit.jupiter.params.provider.FieldSource;
 
 public class ForestBuilderTests {
 
@@ -34,5 +39,39 @@ public class ForestBuilderTests {
 
         assertEquals(width, forest.getWidth());
         assertEquals(height, forest.getHeight());
+    }
+
+    record Location(int row, int col) {}
+
+    static List<List<Location>> setTreeCases = List.of(
+        List.of(),
+        List.of(new Location(0, 0)),
+        List.of(new Location(1, 2), new Location(2, 1)),
+        List.of(new Location(0, 0), new Location(0, 1), new Location(0, 2)),
+        List.of(new Location(0, 0), new Location(1, 0), new Location(2, 0)),
+        List.of(new Location(0, 0), new Location(1, 1), new Location(2, 2)),
+        List.of(new Location(0, 2), new Location(2, 0), new Location(3, 4), new Location(4, 1))
+    );
+
+    @ParameterizedTest
+    @FieldSource("setTreeCases")
+    void givenTreeLocations_whenBuild_thenForestHasTreesInExpectedLocations(List<Location> locations) {
+        var width = locations.stream().map(Location::col).max(Integer::compare).orElse(0) + 1;
+        var height = locations.stream().map(Location::col).max(Integer::compare).orElse(0) + 1;
+
+        var builder = new Forest.Builder(width, height);
+
+        for (var location : locations) {
+            builder.setTree(location.row(), location.col());
+        }
+
+        var forest = builder.build();
+
+        for (var row = 0; row < forest.getHeight(); row++) {
+            for (var col = 0; col < forest.getWidth(); col++) {
+                var expected = locations.contains(new Location(row, col));
+                assertEquals(expected, forest.isTree(row, col));
+            }
+        }
     }
 }
