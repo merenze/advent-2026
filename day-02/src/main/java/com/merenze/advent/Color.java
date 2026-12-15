@@ -7,4 +7,8 @@ public enum Color {
     GREEN,
     BLUE,
     VIOLET;
+
+    public int getDistanceToNext(Color to) {
+        return 0;
+    }
 }
