@@ -10,10 +10,8 @@ public enum Color {
 
     public int getDistanceToNext(Color to) {
         var length = values().length;
-        if (to == this) {
-            return length;
-        }
-        var distance = (length + to.ordinal() - ordinal()) % length;
+        // Shift the range up by one to ensure distance to same color == length
+        var distance = ((length + to.ordinal() - ordinal() - 1) % length) + 1;
         return distance;
     }
 }
