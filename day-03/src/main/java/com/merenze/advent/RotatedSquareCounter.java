@@ -19,7 +19,7 @@ public class RotatedSquareCounter implements SquareCounter {
             return count;
         }
 
-        for (int row = 0; row < forest.getHeight(); row++) {
+        for (int row = 0; row < startRow; row++) {
             for (int col = startCol + 1; col < forest.getWidth(); col++) {
                 if (isRotatedSquare(forest, startRow, startCol, row, col)) {
                     count += 1;
@@ -54,8 +54,8 @@ public class RotatedSquareCounter implements SquareCounter {
             return false;
         }
 
-        return forest.isTree(southeast.row, southwest.col)
-            && forest.isTree(southeast.row, southeast.col);
+        return forest.isTree(southeast.row, southeast.col)
+            && forest.isTree(southwest.row, southwest.col);
     }
 
     private static boolean isPointValid(Forest forest, int row, int col) {
