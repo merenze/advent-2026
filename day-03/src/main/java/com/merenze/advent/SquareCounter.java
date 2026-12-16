@@ -1,13 +1,14 @@
 package com.merenze.advent;
 
 public class SquareCounter {
+    private final boolean withRotations;
 
     public SquareCounter() {
-
+        this(false);
     }
 
     public SquareCounter(boolean withRotations) {
-        
+        this.withRotations = true;
     }
     
     public int countSquares(Forest forest) {
@@ -20,11 +21,15 @@ public class SquareCounter {
         return total;
     }
 
-    private static int countSquaresFrom(Forest forest, int startRow, int startCol) {
+    private int countSquaresFrom(Forest forest, int startRow, int startCol) {
         var count = 0;
         for (int squareLength = 1; canBuildSquareFrom(forest, startRow, startCol, squareLength); squareLength++) {
             if (isTreeSquare(forest, startRow, startCol, squareLength)) {
                 count += 1;
+            }
+
+            if (withRotations) {
+                count += countRotatedSquaresFrom(forest, startRow, startCol);
             }
         }
         return count;
@@ -40,5 +45,10 @@ public class SquareCounter {
             && forest.isTree(row + squareLength, col)
             && forest.isTree(row, col + squareLength)
             && forest.isTree(row + squareLength, col + squareLength);
+    }
+
+    private static int countRotatedSquaresFrom(Forest forest, int startRow, int startCol) {
+        
+        return 0;
     }
 }
