@@ -1,6 +1,15 @@
 package com.merenze.advent;
 
 public class SquareCounter {
+
+    public SquareCounter() {
+
+    }
+
+    public SquareCounter(boolean withRotations) {
+        
+    }
+    
     public int countSquares(Forest forest) {
         var total = 0;
         for (int col = 0; col < forest.getWidth(); col++) {
