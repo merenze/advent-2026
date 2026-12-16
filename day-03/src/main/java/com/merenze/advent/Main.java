@@ -5,7 +5,7 @@ import java.util.Scanner;
 public class Main {
     public static void main(String[] args) {
         var parser = new ForestParser();
-        var counter = new SquareCounter();
+        SquareCounter counter = new GridAlignedSquareCounter();
 
         var input = getInput();
         var forest = parser.parse(input);

@@ -222,7 +222,7 @@ public class SquareCounterTests {
     @ParameterizedTest
     @FieldSource("countCases")
     void givenForest_whenCountSquares_returnsExpectedAmount(CountCase testCase) {
-        var counter = new SquareCounter(testCase.withRotations());
+        SquareCounter counter = new GridAlignedSquareCounter(testCase.withRotations());
         var amount = counter.countSquares(testCase.forest());
         
         assertEquals(testCase.expectedAmount(), amount);
