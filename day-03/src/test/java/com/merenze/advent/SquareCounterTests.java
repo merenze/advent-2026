@@ -8,7 +8,7 @@ import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.FieldSource;
 
 public class SquareCounterTests {
-    record CountCase(Forest forest, int expectedAmount) {}
+    record CountCase(Forest forest, int expectedAmount, boolean withRotations) {}
 
     static List<CountCase> countCases = List.of(
         new CountCase(new Forest.Builder(5, 5)
@@ -17,21 +17,21 @@ public class SquareCounterTests {
             .setTree(0, 4)
             .setTree(4, 0)
             .setTree(4, 4)
-            .build(), 1),
+            .build(), 1, false),
 
         new CountCase(new Forest.Builder(5, 5)
             .setTree(0, 1)
             .setTree(0, 4)
             .setTree(3, 1)
             .setTree(3, 4)
-            .build(), 1),
+            .build(), 1, false),
 
         new CountCase(new Forest.Builder(5, 5)
             .setTree(2, 1)
             .setTree(2, 2)
             .setTree(3, 1)
             .setTree(3, 2)
-            .build(), 1),
+            .build(), 1, false),
 
         new CountCase(new Forest.Builder(5, 5)
             .setTree(0, 0)
@@ -50,7 +50,7 @@ public class SquareCounterTests {
             .setTree(4, 1)
             .setTree(4, 2)
             .setTree(4, 4)
-            .build(), 1),
+            .build(), 1, false),
 
         new CountCase(new Forest.Builder(4, 4)
             .setTree(0, 0)
@@ -61,7 +61,7 @@ public class SquareCounterTests {
             .setTree(2, 2)
             .setTree(3, 0)
             .setTree(3, 3)
-            .build(), 2),
+            .build(), 2, false),
 
         new CountCase(new Forest.Builder(5, 5)
             .setTree(0, 0)
@@ -71,7 +71,7 @@ public class SquareCounterTests {
             .setTree(4,0)
             .setTree(4,2)
             .setTree(4, 4)
-            .build(), 2),
+            .build(), 2, false),
 
         new CountCase(new Forest.Builder(7, 7)
             .setTree(0, 0)
@@ -82,7 +82,7 @@ public class SquareCounterTests {
             .setTree(4, 4)
             .setTree(6, 2)
             .setTree(6, 6)
-            .build(), 2),
+            .build(), 2, false),
 
         new CountCase(new Forest.Builder(5, 5)
             .setTree(0, 1)
@@ -95,7 +95,7 @@ public class SquareCounterTests {
             .setTree(3, 3)
             .setTree(4, 2)
             .setTree(4, 3)
-            .build(), 2),
+            .build(), 2, false),
 
         new CountCase(new Forest.Builder(5, 5)
             .setTree(0, 0)
@@ -107,7 +107,7 @@ public class SquareCounterTests {
             .setTree(4, 0)
             .setTree(4, 2)
             .setTree(4, 4)
-            .build(), 5),
+            .build(), 5, false),
 
         new CountCase(new Forest.Builder(5, 5)
             .setTree(0, 0)
@@ -135,19 +135,8 @@ public class SquareCounterTests {
             .setTree(4, 2)
             .setTree(4, 3)
             .setTree(4, 4)
-            .build(), 30)
-    );
+            .build(), 30, false),
 
-    @ParameterizedTest
-    @FieldSource("countCases")
-    void givenForest_whenCountSquares_returnsExpectedAmount(CountCase testCase) {
-        var counter = new SquareCounter();
-        var amount = counter.countSquares(testCase.forest());
-        
-        assertEquals(testCase.expectedAmount(), amount);
-    }
-
-    static List<CountCase> countWithRotationsCases = List.of(
         new CountCase(new Forest.Builder(7, 7)
             .setTree(0, 0)
             .setTree(0, 3)
@@ -158,7 +147,7 @@ public class SquareCounterTests {
             .setTree(6, 0)
             .setTree(6, 3)
             .setTree(6, 6)
-            .build(), 6),
+            .build(), 6, true),
 
         new CountCase(new Forest.Builder(7, 7)
             .setTree(0, 2)
@@ -170,7 +159,7 @@ public class SquareCounterTests {
             .setTree(4, 5)
             .setTree(5, 2)
             .setTree(6, 5)
-            .build(), 6),
+            .build(), 6, true),
 
         new CountCase(new Forest.Builder(5, 5)
             .setTree(0, 0)
@@ -189,7 +178,7 @@ public class SquareCounterTests {
             .setTree(4, 1)
             .setTree(4, 2)
             .setTree(4, 4)
-            .build(), 5),
+            .build(), 5, true),
 
         new CountCase(new Forest.Builder(7, 7)
             .setTree(0, 0)
@@ -227,13 +216,15 @@ public class SquareCounterTests {
             .setTree(4, 4)
             .setTree(4, 5)
             .setTree(4, 6)
-            .build(), 196)
+            .build(), 196, true)
     );
 
-    void givenForest_whenCountSquaresWithRotations_returnsExpectedAmount(CountCase testCase) {
-        var counter = new SquareCounter(true);
+    @ParameterizedTest
+    @FieldSource("countCases")
+    void givenForest_whenCountSquares_returnsExpectedAmount(CountCase testCase) {
+        var counter = new SquareCounter(testCase.withRotations());
         var amount = counter.countSquares(testCase.forest());
-
+        
         assertEquals(testCase.expectedAmount(), amount);
     }
 }
