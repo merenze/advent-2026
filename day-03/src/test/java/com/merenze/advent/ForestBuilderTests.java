@@ -1,12 +1,13 @@
 package com.merenze.advent;
 
 import static com.merenze.advent.TestUtils.*;
-
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertSame;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
 import java.util.List;
 
+import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
 import org.junit.jupiter.params.provider.FieldSource;
@@ -66,5 +67,14 @@ public class ForestBuilderTests {
         var forest = builder.build();
 
         TestUtils.assertForestHasTreesInExactlyLocations(forest, locations);
+    }
+
+    @Test
+    void whenSetTree_ifAlreadyBuilt_builtTreeIsNotAffected() {
+        var builder = new Forest.Builder(1, 1);
+        var forest = builder.build();
+
+        builder.setTree(0, 0);
+        assertFalse(forest.isTree(0, 0));
     }
 }
