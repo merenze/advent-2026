@@ -1,13 +1,12 @@
 package com.merenze.advent;
 
+import java.util.Arrays;
+
 public class Forest {
     private final boolean[][] map;
 
-    private Forest(int width, int height) {
-        map = new boolean[width][];
-        for (int i = 0; i < width; i++) {
-            map[i] = new boolean[height];
-        }
+    private Forest(boolean[][] map) {
+        this.map = map;
     }
 
     public int getWidth() {
@@ -23,22 +22,31 @@ public class Forest {
     }
 
     public static class Builder {
-        private final Forest forest;
+        private final boolean[][] map;
 
         public Builder(int width, int height) {
             if (width <= 0 || height <= 0) {
                 throw new IllegalArgumentException("Width and height must be positive");
             }
-            forest = new Forest(width, height);
+            
+            map = new boolean[width][];
+            for (int i = 0; i < width; i++) {
+                map[i] = new boolean[height];
+            }
         }
 
         public Builder setTree(int row, int col) {
-            forest.map[col][row] = true;
+            map[col][row] = true;
             return this;
         }
 
         public Forest build() {
-            return forest;
+            var map = new boolean[this.map.length][];
+            for (int i = 0; i < map.length; i++) {
+                map[i] = Arrays.copyOf(this.map[i], this.map[i].length);
+            }
+
+            return new Forest(map);
         }
     }
 }
