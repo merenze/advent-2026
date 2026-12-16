@@ -5,6 +5,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import java.util.List;
 
 public class TestUtils {
+    public static record CountCase(Forest forest, int expectedAmount) {}
     static void assertForestIsSize(Forest forest, int expectedWidth, int expectedHeight) {
         assertEquals(expectedWidth, forest.getWidth());
         assertEquals(expectedHeight, forest.getHeight());
