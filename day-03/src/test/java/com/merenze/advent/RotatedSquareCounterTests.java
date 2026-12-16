@@ -1,6 +1,11 @@
 package com.merenze.advent;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
+
 import java.util.List;
+
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.FieldSource;
 
 import com.merenze.advent.TestUtils.CountCase;
 
@@ -51,4 +56,13 @@ public class RotatedSquareCounterTests {
                 .setTree(6, 5)
                 .build(), 6)
         );
+
+    @ParameterizedTest
+    @FieldSource("countCases")
+    void givenTree_whenCountSquares_thenReturnsRotatedSquareCount(CountCase testCase) {
+        var counter = new RotatedSquareCounter();
+        var count = counter.countSquares(testCase.forest());
+
+        assertEquals(testCase.expectedAmount(), count);
+    }
 }
