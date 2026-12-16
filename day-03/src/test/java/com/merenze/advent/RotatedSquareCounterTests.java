@@ -21,7 +21,7 @@ public class RotatedSquareCounterTests {
         new CountCase(new Forest.Builder(5, 5)
             .setTree(0, 2)
             .setTree(2, 0)
-            .setTree(2, 2)
+            .setTree(2, 4)
             .setTree(4, 2)
             .build(), 1),
 
@@ -42,7 +42,7 @@ public class RotatedSquareCounterTests {
             .setTree(6, 0)
             .setTree(6, 3)
             .setTree(6, 6)
-            .build(), 6),
+            .build(), 1),
 
         new CountCase(new Forest.Builder(7, 7)
                 .setTree(0, 2)
@@ -53,7 +53,7 @@ public class RotatedSquareCounterTests {
                 .setTree(4, 0)
                 .setTree(4, 5)
                 .setTree(5, 2)
-                .setTree(6, 5)
+                .setTree(6, 4)
                 .build(), 6)
         );
 
