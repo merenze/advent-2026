@@ -11,6 +11,10 @@ public class Main {
         var forest = parser.parse(input);
 
         var squareCount = counter.countSquares(forest);
+        if (withRotations(args)) {
+            squareCount += new RotatedSquareCounter().countSquares(forest);
+        }
+
         System.out.println(squareCount);
     }
 
@@ -22,5 +26,9 @@ public class Main {
         }
         scanner.close();
         return builder.toString();
+    }
+
+    private static boolean withRotations(String[] args) {
+        return args.length > 0 && args[0].equals("--with-rotations");
     }
 }
